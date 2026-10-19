@@ -238,19 +238,91 @@
     // Kosongkan isi array [] untuk menampilkan pesan "belum tersedia"
     // ================================================================
     const jadwalUTS = [
-        // Contoh format saat jadwal sudah keluar:
-        // {
-        //     hari: 'Senin', tanggal: '12 Oktober 2026', dateStr: '2026-10-12',
-        //     ujian: [
-        //         {
-        //             waktu: '13.00 – 14.10', mataKuliah: 'Nama Mata Kuliah',
-        //             ruangan: [
-        //                 { label: 'Ruangan 1', ruang: 'N-XXX', pengawas: 'Nama Pengawas' },
-        //                 { label: 'Ruangan 2', ruang: 'N-XXX', pengawas: 'Nama Pengawas' }
-        //             ]
-        //         }
-        //     ]
-        // },
+        {
+        hari: 'Selasa', tanggal: '20 Oktober 2026', dateStr: '2026-10-20',
+        ujian: [
+            {
+                waktu: '08.00 – 09.15', mataKuliah: 'Statistika Dan Probabilitas',
+                ruangan: [
+                    { label: 'Ruangan 1', ruang: 'N-110', pengawas: 'Dr. Ir. Gunawan, S.T., M.Kom' },
+                    { label: 'Ruangan 2', ruang: 'N-312', pengawas: 'Sharfina Faza, S.Kom., M.Kom.' }
+                ]
+            },
+            {
+                waktu: '10.40 – 11.50', mataKuliah: 'Sistem Informasi Manajemen',
+                ruangan: [
+                    { label: 'Ruangan 1', ruang: 'N-110', pengawas: 'Dr. Winda Syafitri, S.Pd., M.Pd.' },
+                    { label: 'Ruangan 2', ruang: 'N-312', pengawas: 'Sharfina Faza, S.Kom., M.Kom.' }
+                ]
+            },
+            {
+                waktu: '14.20 – 15.30', mataKuliah: 'Komunikasi Data dan Jaringan Komputer',
+                ruangan: [
+                    { label: 'Ruangan 1', ruang: 'N-110', pengawas: 'Dr. Winda Syafitri, S.Pd., M.Pd.' },
+                    { label: 'Ruangan 2', ruang: 'N-312', pengawas: 'Sharfina Faza, S.Kom., M.Kom.' }
+                ]
+            },
+            {
+                waktu: '17.00 – 18.10', mataKuliah: 'Praktik Pemrograman Web',
+                ruangan: [
+                    { label: 'Ruangan 1', ruang: 'N-110', pengawas: 'Dr. Winda Syafitri, S.Pd., M.Pd.' },
+                    { label: 'Ruangan 2', ruang: 'N-312', pengawas: 'Devanta Abraham Tarigan, S.Kom., M.Kom.' }
+                ]
+            }
+        ]
+    },
+    {
+        hari: 'Kamis', tanggal: '22 Oktober 2026', dateStr: '2026-10-22',
+        ujian: [
+            {
+                waktu: '08.00 – 09.15', mataKuliah: 'Teori Graph dan Aplikasi',
+                ruangan: [
+                    { label: 'Ruangan 1', ruang: 'N-110', pengawas: 'Yuyun Yusnida Lase, S.Kom., M.Kom.' },
+                    { label: 'Ruangan 2', ruang: 'N-312', pengawas: 'Dr. Ismael, S.Kom., M.Kom' }
+                ]
+            },
+            {
+                waktu: '10.50 – 11.55', mataKuliah: 'Pemrograman Web',
+                ruangan: [
+                    { label: 'Ruangan 1', ruang: 'N-110', pengawas: 'Virdyra Tasril, S.Kom., M.Kom.' },
+                    { label: 'Ruangan 2', ruang: 'N-312', pengawas: 'Dr. Ismael, S.Kom., M.Kom' }
+                ]
+            },
+            {
+                waktu: '14.55 – 16.10', mataKuliah: 'Sistem Basis Data',
+                ruangan: [
+                    { label: 'Ruangan 1', ruang: 'N-110', pengawas: 'Dita Kartika Hasibuan, S.H., M.H' },
+                    { label: 'Ruangan 2', ruang: 'N-312', pengawas: 'Devanta Abraham Tarigan, S.Kom., M.Kom.' }
+                ]
+            }
+        ]
+    },
+    {
+        hari: 'Jumat', tanggal: '23 Oktober 2026', dateStr: '2026-10-23',
+        ujian: [
+            {
+                waktu: '08.00 – 09.15', mataKuliah: 'Praktik Sistem Basis Data',
+                ruangan: [
+                    { label: 'Ruangan 1', ruang: 'N-109', pengawas: 'Yessi Kumala Manik, S.H., M.H' },
+                    { label: 'Ruangan 2', ruang: 'N-113', pengawas: 'Dr. Arif Ridho Lubis, B.IT., M. Sc.IT' }
+                ]
+            },
+            {
+                waktu: '10.50 – 11.55', mataKuliah: 'Praktik Pemrograman Berorientasi Objek II',
+                ruangan: [
+                    { label: 'Ruangan 1', ruang: 'N-109', pengawas: 'Yessi Kumala Manik, S.H., M.H' },
+                    { label: 'Ruangan 2', ruang: 'N-113', pengawas: 'Dr. Arif Ridho Lubis, B.IT., M. Sc.IT' }
+                ]
+            },
+            {
+                waktu: '14.55 – 16.10', mataKuliah: 'Pemrograman Berorientasi Objek II',
+                ruangan: [
+                    { label: 'Ruangan 1', ruang: 'N-110', pengawas: 'Sri Novida Sari., S.Kom.,M.Kom' },
+                    { label: 'Ruangan 2', ruang: 'N-312', pengawas: 'Rizki Vita Losi, S.Pd.I., M.Hum' }
+                ]
+            }
+        ]
+    }
     ];
 
     // ================================================================
@@ -258,7 +330,6 @@
     // ================================================================
     // Kosongkan isi array [] atau komentari data di dalamnya untuk menampilkan pesan belum diumumkan.
     const pembagianRuangan = [
-        /*
         {
             label: 'Ruangan 1', ruang: 'N-109',
             siswa: [
@@ -291,12 +362,9 @@
                 { no:  8, nama: 'RAFQAH THALITA HASYIM NASUTION', nim: '2505181041' },
                 { no:  9, nama: 'RAHEL JULIANTI BR SIAGIAN',      nim: '2505181091' },
                 { no: 10, nama: 'SAMUEL CHRISTIAN LUMBANTOBING',  nim: '2505181066' },
-                { no: 11, nama: 'SYAMIL IKHWAN FADLI',            nim: '2505181126' },
-                { no: 12, nama: 'VINCENT ROBIN CHRISTAN ZEBUA',   nim: '2505181051' },
-                { no: 13, nama: 'ZALFA NAZIFAH PURBA',            nim: '2505181076' }
+                { no: 12, nama: 'VINCENT ROBIN CHRISTAN ZEBUA',   nim: '2505181051' }
             ]
         }
-        */
     ];
 
 
