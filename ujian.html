@@ -8,21 +8,43 @@
     <link rel="shortcut icon" href="logo-removebg-preview.png" type="image/x-icon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'media',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
     <style>
         body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
-        html { scroll-padding-top: 64px; }
+        html { scroll-padding-top: 72px; }
 
-        /* Hide scrollbars for pill navigation */
+        /* Custom scrollbar */
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Pulse glow for today */
+        @keyframes subtlePulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.35); }
+            50% { box-shadow: 0 0 0 8px rgba(249, 115, 22, 0); }
+        }
+        .today-card {
+            animation: subtlePulse 2.5s infinite;
+        }
 
         /* Toast notification */
         #toast {
             visibility: hidden;
             opacity: 0;
-            transform: translateY(16px) translateX(-50%);
-            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+            transform: translateY(20px) translateX(-50%);
+            transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
         }
         #toast.show {
             visibility: visible;
@@ -32,42 +54,45 @@
 
         /* Print styles */
         @media print {
-            nav, #filter-section, footer, .no-print { display: none !important; }
+            nav, #controls-wrapper, footer, .no-print { display: none !important; }
             body { background: white !important; color: black !important; font-size: 11pt; }
             .container { max-width: 100% !important; padding: 0 !important; }
+            .exam-card { break-inside: avoid; border: 1px solid #ccc !important; box-shadow: none !important; }
         }
     </style>
 </head>
-<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen antialiased flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
 
     <!-- ====== NAVBAR ====== -->
-    <nav class="fixed top-0 left-0 right-0 z-50 bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700">
-        <div class="max-w-4xl mx-auto px-4">
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 shadow-xs">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
             <div class="flex items-center justify-between h-16">
                 <!-- Logo -->
-                <a href="index.html" class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-bold text-sm flex-shrink-0">3A</div>
+                <a href="index.html" class="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded-lg p-1">
+                    <div class="w-9 h-9 bg-gradient-to-br from-indigo-600 to-indigo-700 text-white rounded-xl flex items-center justify-center font-extrabold text-sm shadow-sm group-hover:scale-105 transition-transform">
+                        3A
+                    </div>
                     <div>
-                        <p class="font-bold text-indigo-700 dark:text-indigo-400 text-sm leading-none">TRPL-3A</p>
-                        <p class="text-xs text-gray-500 leading-none mt-0.5">Semester Ganjil 2026/2027</p>
+                        <p class="font-bold text-slate-900 dark:text-white text-sm leading-none group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">TRPL-3A</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-none mt-1">Semester Ganjil 2026/2027</p>
                     </div>
                 </a>
 
                 <!-- Desktop Nav Links -->
-                <div class="hidden md:flex items-center gap-1">
-                    <a href="index.html#jadwal-kuliah" class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-indigo-50 dark:hover:bg-gray-700 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-                        Jadwal Kuliah
+                <div class="hidden md:flex items-center gap-1.5">
+                    <a href="index.html#jadwal-kuliah" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all">
+                        📅 Jadwal Kuliah
                     </a>
-                    <a href="#jadwal-ujian" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-50 dark:bg-gray-700 text-indigo-600 dark:text-indigo-400 transition-colors">
-                        Jadwal Ujian
+                    <a href="#jadwal-ujian" class="px-3.5 py-2 rounded-lg text-sm font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 transition-all">
+                        📝 Jadwal Ujian
                     </a>
-                    <a href="#pembagian-ruangan" class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-indigo-50 dark:hover:bg-gray-700 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-                        Pembagian Ruangan
+                    <a href="#pembagian-ruangan" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all">
+                        🏫 Pembagian Ruangan
                     </a>
                 </div>
 
                 <!-- Hamburger Button (mobile) -->
-                <button id="hamburger-btn" class="md:hidden p-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors" aria-label="Toggle menu">
+                <button id="hamburger-btn" class="md:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Toggle menu">
                     <svg id="icon-open" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                     </svg>
@@ -79,133 +104,162 @@
         </div>
 
         <!-- Mobile Menu Dropdown -->
-        <div id="mobile-menu" class="hidden md:hidden border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
-            <div class="max-w-4xl mx-auto px-4 py-2 space-y-1">
-                <a href="index.html#jadwal-kuliah" class="mobile-link block px-4 py-3 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-indigo-50 dark:hover:bg-gray-700 hover:text-indigo-600 transition-colors">
-                    📅 Jadwal Kuliah
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl">
+            <div class="max-w-4xl mx-auto px-4 py-3 space-y-1">
+                <a href="index.html#jadwal-kuliah" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-800 hover:text-indigo-600 transition-colors">
+                    <span class="text-base">📅</span> Jadwal Kuliah
                 </a>
-                <a href="#jadwal-ujian" class="mobile-link block px-4 py-3 rounded-lg text-sm font-semibold bg-indigo-50 dark:bg-gray-700 text-indigo-600 dark:text-indigo-400 transition-colors">
-                    📝 Jadwal Ujian
+                <a href="#jadwal-ujian" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 transition-colors">
+                    <span class="text-base">📝</span> Jadwal Ujian
                 </a>
-                <a href="#pembagian-ruangan" class="mobile-link block px-4 py-3 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-indigo-50 dark:hover:bg-gray-700 hover:text-indigo-600 transition-colors">
-                    🏫 Pembagian Ruangan
+                <a href="#pembagian-ruangan" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-800 hover:text-indigo-600 transition-colors">
+                    <span class="text-base">🏫</span> Pembagian Ruangan
                 </a>
             </div>
         </div>
     </nav>
 
     <!-- ====== MAIN CONTENT ====== -->
-    <div class="pt-16">
+    <main class="pt-20 pb-16 flex-1">
 
         <!-- ===== SECTION 1: JADWAL UJIAN ===== -->
-        <section id="jadwal-ujian" class="bg-gray-50 dark:bg-gray-950 py-6 md:py-8">
-            <div class="container mx-auto px-4 max-w-4xl">
+        <section id="jadwal-ujian" class="max-w-4xl mx-auto px-3 sm:px-6">
+            
+            <!-- Page Header -->
+            <div class="text-center pt-3 pb-6">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/60 mb-2.5">
+                    🎓 Politeknik Negeri Medan
+                </span>
+                <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                    Jadwal Ujian Kelas <span class="text-indigo-600 dark:text-indigo-400">TRPL-3A</span>
+                </h1>
+                <p class="text-sm sm:text-base text-slate-500 dark:text-slate-400 mt-1.5 max-w-lg mx-auto">
+                    Semester Ganjil 2026/2027 · Program Studi D4 Teknologi Rekayasa Perangkat Lunak
+                </p>
+            </div>
 
-                <!-- Header -->
-                <header class="text-center mb-6 pt-2">
-                    <h1 class="text-3xl md:text-4xl font-bold text-indigo-600 dark:text-indigo-400">Jadwal Ujian</h1>
-                    <p class="text-base md:text-lg text-gray-600 dark:text-gray-400 mt-1">Kelas TRPL-3A · TA. 2026/2027</p>
-                </header>
-
-                <!-- Tabs (UTS / UAS) — Style Asli -->
-                <div class="flex gap-0 mb-5 border-b border-gray-200 dark:border-gray-700">
-                    <button id="tab-uts"
-                        class="px-6 py-2.5 text-sm font-semibold border-b-2 border-indigo-600 text-indigo-600 dark:text-indigo-400 -mb-px transition-colors">
-                        UTS
+            <!-- Periode Tabs (UTS / UAS) -->
+            <div class="flex items-center justify-center mb-6">
+                <div class="inline-flex p-1 bg-slate-200/70 dark:bg-slate-800/90 rounded-2xl border border-slate-300/50 dark:border-slate-700">
+                    <button id="tab-uts" class="px-6 py-2 rounded-xl text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                        UTS (Tengah Semester)
                     </button>
-                    <button id="tab-uas"
-                        class="px-6 py-2.5 text-sm font-medium border-b-2 border-transparent text-gray-500 dark:text-gray-400 -mb-px hover:text-gray-700 dark:hover:text-gray-200 transition-colors">
-                        UAS
+                    <button id="tab-uas" class="px-6 py-2 rounded-xl text-sm font-bold transition-all shadow-xs bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300">
+                        UAS (Akhir Semester)
                     </button>
-                </div>
-
-                <!-- FILTER & SEARCH BAR (Compact & Clean) -->
-                <div id="filter-section" class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-3 sm:p-4 mb-5 shadow-sm space-y-3">
-                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-                        <!-- Search Box -->
-                        <div class="sm:col-span-7 relative">
-                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
-                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                                </svg>
-                            </span>
-                            <input type="text" id="exam-search-input"
-                                placeholder="Cari mata kuliah, jam, pengawas..."
-                                class="w-full pl-9 pr-8 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-700 text-sm text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white dark:focus:bg-gray-800 transition">
-                            <button id="exam-search-clear" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-xs">
-                                ✕
-                            </button>
-                        </div>
-
-                        <!-- Room Filter Buttons -->
-                        <div class="sm:col-span-5 flex items-center gap-1 bg-gray-100 dark:bg-gray-700 p-1 rounded-lg">
-                            <button data-room="all" class="room-btn flex-1 py-1.5 px-2 text-xs font-semibold rounded-md transition-colors bg-white dark:bg-gray-800 text-indigo-600 dark:text-indigo-400 shadow-sm">
-                                Semua Ruang
-                            </button>
-                            <button data-room="Ruangan 1" class="room-btn flex-1 py-1.5 px-2 text-xs font-medium rounded-md transition-colors text-gray-600 dark:text-gray-300 hover:text-gray-900">
-                                Ruang 1
-                            </button>
-                            <button data-room="Ruangan 2" class="room-btn flex-1 py-1.5 px-2 text-xs font-medium rounded-md transition-colors text-gray-600 dark:text-gray-300 hover:text-gray-900">
-                                Ruang 2
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Quick Day Pills -->
-                    <div id="day-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
-                        <!-- Injected by JavaScript -->
-                    </div>
-                </div>
-
-                <!-- Active Filter Banner (Optional) -->
-                <div id="filter-banner" class="hidden mb-4 px-4 py-2 rounded-lg bg-indigo-50 dark:bg-gray-800 border border-indigo-100 dark:border-gray-700 text-xs text-indigo-700 dark:text-indigo-300 flex items-center justify-between">
-                    <span id="filter-banner-text">Filter aktif</span>
-                    <button id="filter-reset-btn" class="font-bold underline hover:text-indigo-900 dark:hover:text-indigo-200">Reset</button>
-                </div>
-
-                <!-- Schedule Content -->
-                <div id="pane-uts">
-                    <div id="uts-container" class="space-y-5"></div>
-                </div>
-
-                <div id="pane-uas" class="hidden">
-                    <div id="uas-container" class="space-y-5"></div>
                 </div>
             </div>
+
+            <!-- CONTROLS & FILTER BAR -->
+            <div id="controls-wrapper" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3 sm:p-4 mb-6 shadow-xs space-y-3">
+                <!-- Search & Room Preference Row -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                    <!-- Search Input -->
+                    <div class="sm:col-span-7 relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                        </span>
+                        <input type="text" id="exam-search-input"
+                            placeholder="Cari mata kuliah, jam, pengawas..."
+                            class="w-full pl-9 pr-8 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white dark:focus:bg-slate-800 transition">
+                        <button id="exam-search-clear" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs">
+                            ✕
+                        </button>
+                    </div>
+
+                    <!-- Room Selector Filter -->
+                    <div class="sm:col-span-5 flex items-center gap-1 bg-slate-100 dark:bg-slate-800/60 p-1 rounded-xl">
+                        <button data-room-filter="all" class="room-filter-btn flex-1 py-1.5 px-2 text-xs font-bold rounded-lg transition-all bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-xs">
+                            Semua Ruang
+                        </button>
+                        <button data-room-filter="Ruangan 1" class="room-filter-btn flex-1 py-1.5 px-2 text-xs font-medium rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 transition-all">
+                            Ruang 1
+                        </button>
+                        <button data-room-filter="Ruangan 2" class="room-filter-btn flex-1 py-1.5 px-2 text-xs font-medium rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 transition-all">
+                            Ruang 2
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Horizontal Day Pills (Quick Jump / Day Filter) -->
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1 pb-0.5" id="day-pills-container">
+                    <!-- Injected by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Active Filter Notice Banner (if any) -->
+            <div id="filter-banner" class="hidden mb-4 px-4 py-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-xs text-indigo-700 dark:text-indigo-300 flex items-center justify-between">
+                <span id="filter-banner-text">Menampilkan filter khusus</span>
+                <button id="filter-reset-btn" class="font-bold underline hover:text-indigo-900 dark:hover:text-indigo-200">Reset Filter</button>
+            </div>
+
+            <!-- Schedule Containers -->
+            <div id="pane-uts" class="hidden">
+                <div id="uts-container" class="space-y-6"></div>
+            </div>
+
+            <div id="pane-uas">
+                <div class="mb-5 rounded-2xl bg-amber-50/90 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 p-4 text-xs sm:text-sm text-amber-900 dark:text-amber-200 space-y-1.5">
+                    <p class="font-bold flex items-center gap-1.5">
+                        <span>📌</span> Catatan Penting UAS Semester A T.A. 2026/2027 (10 Mata Kuliah)
+                    </p>
+                    <ul class="list-disc list-inside space-y-1 text-amber-800 dark:text-amber-300/90 text-xs">
+                        <li><strong>Senin, 14 Des</strong> dan <strong>Rabu, 16 Des 2026</strong> tidak ada jadwal ujian untuk tingkat 2 (Semester 3).</li>
+                        <li><strong>Ruangan 1 / TRPL-3A(1):</strong> seluruh ujian dilaksanakan di ruang <span class="font-mono font-bold">N-110</span>.</li>
+                        <li><strong>Ruangan 2 / TRPL-3A(2):</strong> tanggal <strong>15, 17, 18 Des</strong> di ruang <span class="font-mono font-bold">N-312</span>, sedangkan <strong>Senin, 21 Des</strong> berpindah ke ruang <span class="font-mono font-bold">N-203</span>.</li>
+                    </ul>
+                </div>
+                <div id="uas-container" class="space-y-6"></div>
+            </div>
+
         </section>
 
         <!-- ===== SECTION 2: PEMBAGIAN RUANGAN ===== -->
-        <section id="pembagian-ruangan" class="py-8">
-            <div class="container mx-auto px-4 max-w-4xl">
-                <header class="text-center mb-6 pt-2">
-                    <h2 class="text-3xl md:text-4xl font-bold text-indigo-600 dark:text-indigo-400">Pembagian Ruangan</h2>
-                    <p class="text-base md:text-lg text-gray-600 dark:text-gray-400 mt-1">Peserta Ujian Kelas TRPL-3A</p>
-                </header>
-
-                <!-- Search Mahasiswa -->
-                <div id="search-wrapper" class="mb-5 relative">
-                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
-                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                        </svg>
-                    </span>
-                    <input type="text" id="search-input"
-                        placeholder="Cari nama atau NIM mahasiswa..."
-                        class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
-                </div>
-
-                <div id="ruangan-container" class="space-y-6"></div>
+        <section id="pembagian-ruangan" class="max-w-4xl mx-auto px-3 sm:px-6 mt-16 pt-8 border-t border-slate-200 dark:border-slate-800">
+            <div class="text-center mb-6">
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 mb-2">
+                    👥 Daftar Peserta
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+                    Pembagian Ruangan Peserta
+                </h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto">
+                    Ketahui di ruangan mana kamu mengikuti ujian semester ini
+                </p>
             </div>
+
+            <!-- Student Search -->
+            <div id="search-wrapper" class="mb-5 relative max-w-xl mx-auto">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </span>
+                <input type="text" id="search-input"
+                    placeholder="Ketik nama atau NIM kamu untuk cari ruangan..."
+                    class="w-full pl-10 pr-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm shadow-xs focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+            </div>
+
+            <div id="ruangan-container" class="space-y-6"></div>
         </section>
 
-        <!-- ====== FOOTER ====== -->
-        <footer class="text-center py-8 text-sm text-gray-400 border-t border-gray-200 dark:border-gray-700">
-            <p>Portal Kelas TRPL-3A · Politeknik Negeri Medan</p>
-        </footer>
-    </div>
+    </main>
 
-    <!-- ====== TOAST ALERT ====== -->
-    <div id="toast" class="fixed bottom-6 left-1/2 z-50 px-4 py-2.5 rounded-lg bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-xs font-semibold shadow-lg flex items-center gap-2 pointer-events-none">
+    <!-- ====== FOOTER ====== -->
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 text-center py-8 text-xs text-slate-500 dark:text-slate-400">
+        <div class="max-w-4xl mx-auto px-4 space-y-2">
+            <p class="font-medium text-slate-700 dark:text-slate-300">Portal Kelas TRPL-3A · Politeknik Negeri Medan</p>
+            <p>Dibuat untuk mempermudah seluruh mahasiswa mengakses informasi perkuliahan dan ujian.</p>
+            <div class="pt-2">
+                <a href="#jadwal-ujian" class="text-indigo-600 dark:text-indigo-400 hover:underline font-semibold">↑ Kembali ke atas</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ====== TOAST NOTIFICATION ====== -->
+    <div id="toast" class="fixed bottom-6 left-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold shadow-xl flex items-center gap-2 pointer-events-none">
         <svg class="w-4 h-4 text-emerald-400 dark:text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
         </svg>
@@ -213,24 +267,104 @@
     </div>
 
 
+    <!-- ================================================================ -->
+    <!-- JAVASCRIPT LOGIC                                                -->
+    <!-- ================================================================ -->
     <script>
     // ================================================================
     // DATA — Jadwal UAS
-    // Kosongkan isi array [] untuk menampilkan pesan "belum tersedia"
     // ================================================================
     const jadwalUAS = [
-        // {
-        //     hari: 'Selasa', tanggal: '09 Juni 2026', dateStr: '2026-06-09',
-        //     ujian: [
-        //         {
-        //             waktu: '13.00 – 14.10', mataKuliah: 'Percakapan Bahasa Inggris II',
-        //             ruangan: [
-        //                 { label: 'Ruangan 1', ruang: 'N-109', pengawas: 'Sharfina Faza, S.Kom., M.Kom' },
-        //                 { label: 'Ruangan 2', ruang: 'N-309', pengawas: 'Ismael, S.Kom., M.Kom' }
-        //             ]
-        //         }
-        //     ]
-        // }
+        {
+            hari: 'Selasa', tanggal: '15 Desember 2026', dateStr: '2026-12-15',
+            ujian: [
+                {
+                    waktu: '08.00 – 09.10', mataKuliah: 'Statistika Dan Probabilitas',
+                    ruangan: [
+                        { label: 'Ruangan 1', ruang: 'N-110', pengawas: 'Dr. Ir. Gunawan, S.T., M.Kom' },
+                        { label: 'Ruangan 2', ruang: 'N-312', pengawas: 'Sharfina Faza, S.Kom., M.Kom.' }
+                    ]
+                },
+                {
+                    waktu: '10.40 – 11.50', mataKuliah: 'Sistem Operasi',
+                    ruangan: [
+                        { label: 'Ruangan 1', ruang: 'N-110', pengawas: 'Dr. Winda Syafitri, S.Pd., M.Pd.' },
+                        { label: 'Ruangan 2', ruang: 'N-312', pengawas: 'Sharfina Faza, S.Kom., M.Kom.' }
+                    ]
+                },
+                {
+                    waktu: '14.20 – 15.30', mataKuliah: 'Komunikasi Data dan Jaringan Komputer',
+                    ruangan: [
+                        { label: 'Ruangan 1', ruang: 'N-110', pengawas: 'Dr. Winda Syafitri, S.Pd., M.Pd.' },
+                        { label: 'Ruangan 2', ruang: 'N-312', pengawas: 'Sharfina Faza, S.Kom., M.Kom.' }
+                    ]
+                }
+            ]
+        },
+        {
+            hari: 'Kamis', tanggal: '17 Desember 2026', dateStr: '2026-12-17',
+            ujian: [
+                {
+                    waktu: '08.00 – 09.10', mataKuliah: 'Teori Graph dan Aplikasi',
+                    ruangan: [
+                        { label: 'Ruangan 1', ruang: 'N-110', pengawas: 'Yuyun Yusnida Lase, S.Kom., M.Kom.' },
+                        { label: 'Ruangan 2', ruang: 'N-312', pengawas: 'Dr. Ismael, S.Kom., M.Kom' }
+                    ]
+                },
+                {
+                    waktu: '10.40 – 11.50', mataKuliah: 'Pemrograman Web',
+                    ruangan: [
+                        { label: 'Ruangan 1', ruang: 'N-110', pengawas: 'Virdyra Tasril, S.Kom., M.Kom.' },
+                        { label: 'Ruangan 2', ruang: 'N-312', pengawas: 'Dr. Ismael, S.Kom., M.Kom' }
+                    ]
+                },
+                {
+                    waktu: '14.20 – 15.30', mataKuliah: 'Sistem Basis Data',
+                    ruangan: [
+                        { label: 'Ruangan 1', ruang: 'N-110', pengawas: 'Dita Kartika Hasibuan, S.H., M.H' },
+                        { label: 'Ruangan 2', ruang: 'N-312', pengawas: 'Devanta Abraham Tarigan, S.Kom., M.Kom.' }
+                    ]
+                }
+            ]
+        },
+        {
+            hari: 'Jumat', tanggal: '18 Desember 2026', dateStr: '2026-12-18',
+            ujian: [
+                {
+                    waktu: '08.00 – 09.10', mataKuliah: 'Praktik Sistem Basis Data',
+                    ruangan: [
+                        { label: 'Ruangan 1', ruang: 'N-110', pengawas: 'Dr. Arif Ridho Lubis, B.IT., M.Sc.IT' },
+                        { label: 'Ruangan 2', ruang: 'N-312', pengawas: 'Rizki Vita Losi, S.Pd.I., M.Hum' }
+                    ]
+                },
+                {
+                    waktu: '10.40 – 11.50', mataKuliah: 'Pemrograman Berorientasi Objek II',
+                    ruangan: [
+                        { label: 'Ruangan 1', ruang: 'N-110', pengawas: 'Dr. Arif Ridho Lubis, B.IT., M.Sc.IT' },
+                        { label: 'Ruangan 2', ruang: 'N-312', pengawas: 'Rizki Vita Losi, S.Pd.I., M.Hum' }
+                    ]
+                }
+            ]
+        },
+        {
+            hari: 'Senin', tanggal: '21 Desember 2026', dateStr: '2026-12-21',
+            ujian: [
+                {
+                    waktu: '10.40 – 11.50', mataKuliah: 'Praktik Pemrograman Berorientasi Objek II',
+                    ruangan: [
+                        { label: 'Ruangan 1', ruang: 'N-110', pengawas: 'Yessi Kurnia Manik, S.H., M.H' },
+                        { label: 'Ruangan 2', ruang: 'N-203', pengawas: 'Cut Try Utari, S.T., M.Kom.' }
+                    ]
+                },
+                {
+                    waktu: '14.20 – 15.30', mataKuliah: 'Praktik Pemrograman Web',
+                    ruangan: [
+                        { label: 'Ruangan 1', ruang: 'N-110', pengawas: 'Virdyra Tasril, S.Kom., M.Kom.' },
+                        { label: 'Ruangan 2', ruang: 'N-203', pengawas: 'Cut Try Utari, S.T., M.Kom.' }
+                    ]
+                }
+            ]
+        }
     ];
 
     // ================================================================
@@ -348,7 +482,7 @@
             ]
         },
         {
-            label: 'Ruangan 2', ruang: 'N-309 / N-312 / N-113',
+            label: 'Ruangan 2', ruang: 'N-309 / N-312 / N-113 / N-203',
             siswa: [
                 { no:  1, nama: 'MUHAMMAD FARREL RHOFIQI',        nim: '2505181071' },
                 { no:  2, nama: 'MUHAMMAD FATHAN IHSAN',          nim: '2505181086' },
@@ -368,9 +502,9 @@
     // ================================================================
     // STATE & CONTROLS
     // ================================================================
-    let activePeriod = 'UTS';
-    let selectedRoomFilter = localStorage.getItem('trpl3a_room_filter') || 'all';
-    let selectedDayFilter = 'all';
+    let activePeriod = 'UAS'; // 'UTS' | 'UAS'
+    let selectedRoomFilter = localStorage.getItem('trpl3a_room_filter') || 'all'; // 'all' | 'Ruangan 1' | 'Ruangan 2'
+    let selectedDayFilter = 'all'; // 'all' | '2026-10-20' etc
     let examSearchQuery = '';
 
     // ================================================================
@@ -403,22 +537,24 @@
         const toastMsg = document.getElementById('toast-msg');
         toastMsg.textContent = message;
         toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 2000);
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 2200);
     }
 
     // ================================================================
-    // GOOGLE CALENDAR LINK
+    // CALENDAR LINK BUILDER
     // ================================================================
     function buildGoogleCalendarLink(day, exam, roomFilter) {
-        const dateStr = day.dateStr;
+        const dateStr = day.dateStr; // 'YYYY-MM-DD'
         const parts = exam.waktu.split(/\s*[–-]\s*/);
         const startStr = parts[0] ? parts[0].replace('.', ':') : '08:00';
         const endStr = parts[1] ? parts[1].replace('.', ':') : '09:00';
 
         const [sHour, sMin] = startStr.split(':');
         const [eHour, eMin] = endStr.split(':');
-        const [y, m, d] = dateStr.split('-');
 
+        const [y, m, d] = dateStr.split('-');
         const startDate = new Date(Date.UTC(parseInt(y), parseInt(m) - 1, parseInt(d), parseInt(sHour) - 7, parseInt(sMin)));
         const endDate   = new Date(Date.UTC(parseInt(y), parseInt(m) - 1, parseInt(d), parseInt(eHour) - 7, parseInt(eMin)));
 
@@ -426,11 +562,11 @@
 
         let details = `Ujian: ${exam.mataKuliah}\nWaktu: ${exam.waktu} WIB\n\n`;
         exam.ruangan.forEach(r => {
-            details += `${r.label} (${r.ruang}): Pengawas ${r.pengawas}\n`;
+            details += `${r.label} (Ruang ${r.ruang}): Pengawas ${r.pengawas}\n`;
         });
 
         const targetRoom = exam.ruangan.find(r => r.label === roomFilter);
-        const loc = targetRoom ? `Ruang ${targetRoom.ruang}, POLMED` : `Politeknik Negeri Medan`;
+        const loc = targetRoom ? `Ruang ${targetRoom.ruang}, POLMED` : `Gedung Jurusan TRPL, Politeknik Negeri Medan`;
 
         const params = new URLSearchParams({
             action: 'TEMPLATE',
@@ -458,7 +594,7 @@
     }
 
     // ================================================================
-    // STATUS & COUNTDOWN
+    // STATUS & COUNTDOWN HELPER
     // ================================================================
     const today = new Date();
     const todayStr = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
@@ -472,47 +608,47 @@
             return {
                 isToday: true,
                 isPast: false,
-                label: 'Hari Ini',
-                badgeClass: 'bg-orange-500 text-white',
-                headerBg: 'bg-orange-50 dark:bg-orange-900/20',
-                headerText: 'text-orange-700 dark:text-orange-300',
-                cardBorder: 'ring-2 ring-orange-400'
+                label: '🔥 Hari Ini',
+                badgeClass: 'bg-orange-500 text-white font-bold',
+                headerBg: 'bg-gradient-to-r from-orange-50 via-amber-50 to-orange-100/60 dark:from-orange-950/40 dark:via-amber-950/30 dark:to-orange-950/20 border-orange-200 dark:border-orange-800/80',
+                headerText: 'text-orange-900 dark:text-orange-200',
+                accentBorder: 'ring-2 ring-orange-500 today-card'
             };
         } else if (diffDays === 1) {
             return {
                 isToday: false,
                 isPast: false,
-                label: 'Besok',
-                badgeClass: 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200',
-                headerBg: 'bg-amber-50/60 dark:bg-gray-700/80',
-                headerText: 'text-amber-800 dark:text-amber-200',
-                cardBorder: ''
+                label: '⏰ Besok',
+                badgeClass: 'bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200 border border-amber-300 dark:border-amber-700',
+                headerBg: 'bg-gradient-to-r from-amber-50 to-yellow-50/60 dark:from-amber-950/30 dark:to-slate-800/80 border-amber-200 dark:border-amber-800/60',
+                headerText: 'text-amber-900 dark:text-amber-200',
+                accentBorder: 'ring-1 ring-amber-300 dark:ring-amber-700'
             };
         } else if (diffDays < 0) {
             return {
                 isToday: false,
                 isPast: true,
-                label: 'Selesai',
-                badgeClass: 'bg-gray-200 text-gray-600 dark:bg-gray-700 dark:text-gray-300',
-                headerBg: 'bg-gray-100 dark:bg-gray-700/50',
-                headerText: 'text-gray-600 dark:text-gray-400',
-                cardBorder: 'opacity-70'
+                label: '✓ Selesai',
+                badgeClass: 'bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300',
+                headerBg: 'bg-slate-100/80 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700',
+                headerText: 'text-slate-600 dark:text-slate-400',
+                accentBorder: 'opacity-75'
             };
         } else {
             return {
                 isToday: false,
                 isPast: false,
-                label: diffDays <= 7 ? `${diffDays} hari lagi` : 'Mendatang',
-                badgeClass: 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-400/10 dark:text-emerald-200 dark:ring-emerald-300/20',
-                headerBg: 'bg-indigo-50/80 dark:bg-gray-700/70',
-                headerText: 'text-indigo-700 dark:text-indigo-300',
-                cardBorder: ''
+                label: `${diffDays} hari lagi`,
+                badgeClass: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60',
+                headerBg: 'bg-gradient-to-r from-indigo-50/70 via-slate-50 to-white dark:from-slate-800 dark:via-slate-800/80 dark:to-slate-800 border-slate-200 dark:border-slate-700',
+                headerText: 'text-indigo-900 dark:text-indigo-200',
+                accentBorder: ''
             };
         }
     }
 
     // ================================================================
-    // SHARE JADWAL VIA WHATSAPP
+    // SHARE / COPY DAY SCHEDULE (WhatsApp Ready)
     // ================================================================
     function copyDaySchedule(dayIndex, period) {
         const dataSource = period === 'UTS' ? jadwalUTS : jadwalUAS;
@@ -521,31 +657,31 @@
 
         let text = `📝 *JADWAL ${period} TRPL-3A*\n`;
         text += `📅 *${day.hari}, ${day.tanggal}*\n`;
-        text += `─────────────────────\n\n`;
+        text += `━━━━━━━━━━━━━━━━━━━━━\n\n`;
 
         day.ujian.forEach((u, i) => {
             text += `*${i+1}. ${u.mataKuliah}*\n`;
             text += `⏰ Waktu: ${u.waktu} WIB\n`;
             u.ruangan.forEach(r => {
-                text += `   • ${r.label} (Ruang ${r.ruang}): ${r.pengawas}\n`;
+                text += `   • ${r.label}: Ruang ${r.ruang} (Pengawas: ${r.pengawas})\n`;
             });
             text += `\n`;
         });
 
-        text += `🔗 ${window.location.href}`;
+        text += `🔗 Cek jadwal lengkap & ruangan: ${window.location.href}`;
 
         navigator.clipboard.writeText(text).then(() => {
-            showToast(`Jadwal ${day.hari} berhasil disalin!`);
+            showToast(`Jadwal ${day.hari} berhasil disalin ke WhatsApp!`);
         }).catch(() => {
             showToast('Gagal menyalin jadwal');
         });
     }
 
     // ================================================================
-    // DAY PILLS NAVIGATION
+    // RENDER DAY NAVIGATION PILLS
     // ================================================================
     function renderDayPills() {
-        const container = document.getElementById('day-pills');
+        const container = document.getElementById('day-pills-container');
         const currentData = activePeriod === 'UTS' ? jadwalUTS : jadwalUAS;
 
         if (currentData.length === 0) {
@@ -554,8 +690,8 @@
         }
 
         let html = `
-            <button data-day="all" class="day-pill-btn flex-shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${selectedDayFilter === 'all' ? 'bg-indigo-600 text-white' : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'}">
-                Semua (${currentData.length})
+            <button data-day="all" class="day-pill-btn flex-shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${selectedDayFilter === 'all' ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'}">
+                Semua Hari (${currentData.length})
             </button>
         `;
 
@@ -564,19 +700,20 @@
             const isSelected = selectedDayFilter === day.dateStr;
             const shortDay = day.hari.slice(0, 3);
             const dateNum = day.tanggal.split(' ')[0];
+            const monthShort = (day.tanggal.split(' ')[1] || '').slice(0, 3);
 
-            let pillClass = isSelected
-                ? 'bg-indigo-600 text-white font-semibold'
-                : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600';
+            let pillStyle = isSelected
+                ? 'bg-indigo-600 text-white shadow-xs font-bold'
+                : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
 
             if (status.isToday && !isSelected) {
-                pillClass = 'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-200 font-semibold';
+                pillStyle = 'bg-orange-100 text-orange-800 dark:bg-orange-950/60 dark:text-orange-300 border border-orange-300 dark:border-orange-800 font-bold';
             }
 
             html += `
-                <button data-day="${day.dateStr}" class="day-pill-btn flex-shrink-0 px-3 py-1.5 rounded-lg text-xs transition-colors flex items-center gap-1 ${pillClass}">
-                    <span>${shortDay}, ${dateNum}</span>
-                    ${status.isToday ? '<span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span>' : ''}
+                <button data-day="${day.dateStr}" class="day-pill-btn flex-shrink-0 px-3 py-1.5 rounded-xl text-xs transition-all flex items-center gap-1.5 ${pillStyle}">
+                    <span>${shortDay}, ${dateNum} ${monthShort}</span>
+                    ${status.isToday ? '<span class="w-1.5 h-1.5 rounded-full bg-orange-500 animate-ping"></span>' : ''}
                 </button>
             `;
         });
@@ -594,7 +731,7 @@
     }
 
     // ================================================================
-    // FILTER BANNER
+    // FILTER BANNER HELPER
     // ================================================================
     function updateFilterBanner() {
         const banner = document.getElementById('filter-banner');
@@ -610,16 +747,16 @@
         }
 
         banner.classList.remove('hidden');
-        const items = [];
-        if (hasRoomFilter) items.push(`<b>${selectedRoomFilter}</b>`);
-        if (hasDayFilter) {
+        const filters = [];
+        if (hasRoomFilter) filters.push(`<b>${selectedRoomFilter}</b>`);
+        if (hasDayFilter)  {
             const data = activePeriod === 'UTS' ? jadwalUTS : jadwalUAS;
             const dayObj = data.find(d => d.dateStr === selectedDayFilter);
-            if (dayObj) items.push(`Hari <b>${dayObj.hari}</b>`);
+            if (dayObj) filters.push(`Hari <b>${dayObj.hari}</b>`);
         }
-        if (hasSearch) items.push(`Pencarian <i>"${examSearchQuery}"</i>`);
+        if (hasSearch)     filters.push(`Kata kunci <i>"${examSearchQuery}"</i>`);
 
-        bannerText.innerHTML = `Filter aktif: ${items.join(' · ')}`;
+        bannerText.innerHTML = `Filter aktif: ${filters.join(' · ')}`;
     }
 
     document.getElementById('filter-reset-btn').addEventListener('click', () => {
@@ -629,11 +766,12 @@
         document.getElementById('exam-search-input').value = '';
         document.getElementById('exam-search-clear').classList.add('hidden');
 
-        document.querySelectorAll('.room-btn').forEach(b => {
-            const isMatch = b.dataset.room === 'all';
+        // Update room buttons
+        document.querySelectorAll('.room-filter-btn').forEach(b => {
+            const isMatch = b.dataset.roomFilter === 'all';
             b.className = isMatch
-                ? 'room-btn flex-1 py-1.5 px-2 text-xs font-semibold rounded-md transition-colors bg-white dark:bg-gray-800 text-indigo-600 dark:text-indigo-400 shadow-sm'
-                : 'room-btn flex-1 py-1.5 px-2 text-xs font-medium rounded-md transition-colors text-gray-600 dark:text-gray-300 hover:text-gray-900';
+                ? 'room-filter-btn flex-1 py-1.5 px-2 text-xs font-bold rounded-lg transition-all bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-xs'
+                : 'room-filter-btn flex-1 py-1.5 px-2 text-xs font-medium rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 transition-all';
         });
 
         renderDayPills();
@@ -642,7 +780,7 @@
     });
 
     // ================================================================
-    // RENDER JADWAL (WARNA ASLI + MOBILE FRIENDLY)
+    // RENDER JADWAL (OPTIMIZED FOR MOBILE & DESKTOP)
     // ================================================================
     function renderJadwal(containerId, data, periodLabel) {
         const container = document.getElementById(containerId);
@@ -650,21 +788,19 @@
         // 1. Data Kosong
         if (!data || data.length === 0) {
             container.innerHTML = `
-                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden border border-gray-200 dark:border-gray-700">
-                    <div class="p-6 md:p-8 text-center">
-                        <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-300">
-                            <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7V3M16 7V3M4 11h16M6 5h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/>
-                            </svg>
-                        </div>
-                        <span class="inline-flex items-center rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700 ring-1 ring-amber-200 dark:bg-amber-400/10 dark:text-amber-200 dark:ring-amber-300/20">
-                            Belum tersedia
-                        </span>
-                        <h2 class="mt-4 text-xl md:text-2xl font-bold text-gray-800 dark:text-gray-100">Data Jadwal ${periodLabel} belum tersedia.</h2>
-                        <p class="mx-auto mt-2 max-w-md text-sm leading-6 text-gray-500 dark:text-gray-400">
-                            Jadwal ${periodLabel} akan ditampilkan di sini setelah informasi resmi sudah tersedia.
-                        </p>
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-8 sm:p-12 text-center border border-slate-200 dark:border-slate-800 shadow-xs">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 rounded-2xl flex items-center justify-center">
+                        <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7V3M16 7V3M4 11h16M6 5h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/>
+                        </svg>
                     </div>
+                    <span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
+                        Belum Diumumkan
+                    </span>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mt-3">Jadwal ${periodLabel} Belum Tersedia</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 max-w-sm mx-auto mt-1.5">
+                        Jadwal resmi untuk ${periodLabel} akan otomatis ditampilkan setelah informasi dirilis oleh jurusan.
+                    </p>
                 </div>
             `;
             return;
@@ -675,103 +811,104 @@
         let filteredDays = data
             .filter(day => selectedDayFilter === 'all' || day.dateStr === selectedDayFilter)
             .map(day => {
-                const matched = day.ujian.filter(u => {
-                    return !q ||
+                const matchedExams = day.ujian.filter(u => {
+                    const matchQuery = !q ||
                         u.mataKuliah.toLowerCase().includes(q) ||
                         u.waktu.toLowerCase().includes(q) ||
                         u.ruangan.some(r => r.pengawas.toLowerCase().includes(q) || r.ruang.toLowerCase().includes(q));
+
+                    return matchQuery;
                 });
-                return { ...day, ujian: matched };
+                return { ...day, ujian: matchedExams };
             })
             .filter(day => day.ujian.length > 0);
 
-        // 3. Hasil Pencarian Kosong
+        // 3. Jika tidak ada hasil filter
         if (filteredDays.length === 0) {
             container.innerHTML = `
-                <div class="bg-white dark:bg-gray-800 rounded-xl p-8 text-center border border-gray-200 dark:border-gray-700">
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-8 text-center border border-slate-200 dark:border-slate-800">
                     <p class="text-3xl mb-2">🔍</p>
-                    <h3 class="text-base font-bold text-gray-800 dark:text-gray-100">Tidak ada jadwal yang cocok</h3>
-                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Gunakan kata kunci lain atau tekan tombol reset filter.</p>
+                    <h4 class="font-bold text-slate-800 dark:text-slate-200">Tidak ada jadwal yang cocok</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Coba gunakan kata kunci pencarian yang lain atau reset filter.</p>
                 </div>
             `;
             return;
         }
 
-        // 4. Render Kartu per Hari
+        // 4. Render Days
         container.innerHTML = '';
 
-        filteredDays.forEach((day) => {
+        filteredDays.forEach((day, dayIdx) => {
             const originalDayIndex = data.findIndex(d => d.dateStr === day.dateStr);
             const status = getExamStatus(day.dateStr);
 
             const dayCard = document.createElement('div');
-            dayCard.className = `bg-white dark:bg-gray-800 rounded-xl shadow-sm overflow-hidden border border-gray-200 dark:border-gray-700 ${status.cardBorder}`;
+            dayCard.className = `bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden transition-all ${status.accentBorder}`;
 
             dayCard.innerHTML = `
-                <!-- Header Kartu Hari (Warna Asli) -->
-                <div class="${status.headerBg} p-3.5 sm:p-4 border-b border-gray-200 dark:border-gray-600">
-                    <div class="flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-3 min-w-0">
-                            <div class="hidden sm:flex h-10 w-10 items-center justify-center rounded-xl bg-white text-indigo-600 shadow-sm dark:bg-gray-800 dark:text-indigo-300 flex-shrink-0">
-                                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7V3M16 7V3M4 11h16M6 5h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/>
-                                </svg>
-                            </div>
-                            <div class="min-w-0">
-                                <div class="flex items-center gap-2 flex-wrap">
-                                    <h2 class="text-base sm:text-lg font-bold ${status.headerText} truncate">
-                                        ${day.hari}, ${day.tanggal}
-                                    </h2>
-                                    <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${status.badgeClass}">
-                                        ${status.label}
-                                    </span>
-                                </div>
-                                <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                                    ${day.ujian.length} mata kuliah
-                                </p>
-                            </div>
-                        </div>
-
-                        <!-- Tombol Salin Jadwal -->
-                        <button onclick="copyDaySchedule(${originalDayIndex}, '${activePeriod}')"
-                            title="Salin jadwal ${day.hari} ke WhatsApp"
-                            class="flex-shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors shadow-xs">
-                            <svg class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                <!-- Day Card Header -->
+                <div class="${status.headerBg} px-4 py-3 sm:px-5 sm:py-3.5 border-b flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                        <div class="w-10 h-10 rounded-xl bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-xs flex items-center justify-center flex-shrink-0 border border-slate-200/60 dark:border-slate-700">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3M16 7V3M4 11h16M6 5h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/>
                             </svg>
-                            <span class="hidden sm:inline">Salin</span>
-                        </button>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="text-base sm:text-lg font-black ${status.headerText} truncate">
+                                    ${day.hari}, ${day.tanggal}
+                                </h3>
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${status.badgeClass}">
+                                    ${status.label}
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                                ${day.ujian.length} mata kuliah diujikan
+                            </p>
+                        </div>
                     </div>
+
+                    <!-- Share / Copy Day Button -->
+                    <button onclick="copyDaySchedule(${originalDayIndex}, '${activePeriod}')"
+                        title="Salin jadwal ${day.hari} ke WhatsApp"
+                        class="flex-shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-750 transition-colors shadow-2xs">
+                        <svg class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+                        </svg>
+                        <span class="hidden sm:inline">Salin</span>
+                    </button>
                 </div>
 
-                <!-- Daftar Ujian (Mobile-Friendly & Padat) -->
-                <div class="divide-y divide-gray-100 dark:divide-gray-700">
-                    ${day.ujian.map((u) => {
-                        const duration = getDurationMinutes(u.waktu);
-                        const calLink = buildGoogleCalendarLink(day, u, selectedRoomFilter);
+                <!-- Exams List -->
+                <div class="divide-y divide-slate-100 dark:divide-slate-800">
+                    ${day.ujian.map((exam, examIdx) => {
+                        const duration = getDurationMinutes(exam.waktu);
+                        const calLink = buildGoogleCalendarLink(day, exam, selectedRoomFilter);
 
                         return `
-                            <div class="p-3.5 sm:p-5 hover:bg-gray-50/50 dark:hover:bg-gray-700/20 transition-colors">
-                                <!-- Baris Waktu & Aksi Kalender -->
-                                <div class="flex items-center justify-between gap-2">
+                            <div class="p-3.5 sm:p-5 hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
+                                <!-- Top Bar: Time Badge & Quick Actions -->
+                                <div class="flex items-start justify-between gap-3">
+                                    <!-- Time & Duration Pill -->
                                     <div class="flex items-center gap-2 flex-wrap">
-                                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-gray-100 dark:bg-gray-700 font-bold text-xs text-gray-800 dark:text-gray-100 border border-gray-200 dark:border-gray-600">
-                                            <svg class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 font-bold text-xs sm:text-sm font-mono border border-indigo-100 dark:border-indigo-900/60">
+                                            <svg class="w-3.5 h-3.5 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                                             </svg>
-                                            ${u.waktu} WIB
-                                        </span>
+                                            ${exam.waktu} WIB
+                                        </div>
                                         ${duration ? `
-                                            <span class="text-[11px] font-medium text-gray-500 dark:text-gray-400">
-                                                (${duration} menit)
+                                            <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                                                ${duration} menit
                                             </span>
                                         ` : ''}
                                     </div>
 
-                                    <!-- Google Calendar Link -->
+                                    <!-- Calendar Button -->
                                     <a href="${calLink}" target="_blank" rel="noopener noreferrer"
                                         title="Simpan ke Google Calendar"
-                                        class="inline-flex items-center gap-1 text-xs text-gray-500 hover:text-indigo-600 dark:text-gray-400 dark:hover:text-indigo-400 transition-colors">
+                                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 dark:text-slate-400 dark:hover:text-indigo-300 dark:hover:bg-slate-800 transition-colors">
                                         <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3M16 7V3M4 11h16M6 5h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/>
                                         </svg>
@@ -779,35 +916,58 @@
                                     </a>
                                 </div>
 
-                                <!-- Nama Mata Kuliah -->
-                                <h3 class="text-base sm:text-lg font-bold text-gray-900 dark:text-gray-100 mt-2 leading-snug">
-                                    ${u.mataKuliah}
-                                </h3>
+                                <!-- Subject Name -->
+                                <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mt-2 leading-snug">
+                                    ${exam.mataKuliah}
+                                </h4>
 
-                                <!-- Kotak Ruangan & Pengawas (Mengikuti Warna Asli) -->
-                                <div class="mt-3 grid grid-cols-1 ${selectedRoomFilter === 'all' ? 'sm:grid-cols-2' : 'grid-cols-1'} gap-2 sm:gap-2.5">
-                                    ${u.ruangan
+                                <!-- Room Allocations Grid -->
+                                <div class="mt-3.5 grid grid-cols-1 ${selectedRoomFilter === 'all' ? 'sm:grid-cols-2' : 'grid-cols-1'} gap-2 sm:gap-3">
+                                    ${exam.ruangan
                                         .filter(r => selectedRoomFilter === 'all' || r.label === selectedRoomFilter)
                                         .map(r => {
-                                            const isHighlight = selectedRoomFilter === r.label;
-                                            const activeRing = isHighlight
-                                                ? 'ring-2 ring-indigo-500 dark:ring-indigo-400 bg-indigo-50/40 dark:bg-gray-700'
-                                                : '';
+                                            const isRoom1 = r.label.includes('1');
+                                            const isHighlighted = selectedRoomFilter === r.label;
+
+                                            const borderClass = isHighlighted
+                                                ? 'border-indigo-400 dark:border-indigo-500 ring-2 ring-indigo-200 dark:ring-indigo-900/50 bg-indigo-50/50 dark:bg-indigo-950/30'
+                                                : isRoom1
+                                                    ? 'border-indigo-200/90 dark:border-indigo-900/40 bg-indigo-50/30 dark:bg-slate-800/60'
+                                                    : 'border-violet-200/90 dark:border-violet-900/40 bg-violet-50/30 dark:bg-slate-800/60';
+
+                                            const tagColor = isRoom1
+                                                ? 'bg-indigo-600 text-white'
+                                                : 'bg-violet-600 text-white';
 
                                             return `
-                                                <div class="rounded-lg border border-gray-200 bg-gray-50 p-2.5 sm:p-3 dark:border-gray-600 dark:bg-gray-700/50 ${activeRing} transition-colors">
+                                                <div class="rounded-xl border ${borderClass} p-3 flex flex-col justify-between transition-all">
                                                     <div class="flex items-center justify-between gap-2">
-                                                        <div>
-                                                            <p class="text-[11px] font-semibold text-gray-500 dark:text-gray-400">${r.label}</p>
-                                                            <p class="text-lg font-black leading-tight text-indigo-700 dark:text-indigo-300">Ruang ${r.ruang}</p>
+                                                        <div class="flex items-center gap-2">
+                                                            <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${tagColor}">
+                                                                ${r.label}
+                                                            </span>
+                                                            <span class="font-mono text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
+                                                                Ruang ${r.ruang}
+                                                            </span>
                                                         </div>
-                                                        <span class="rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-indigo-700 ring-1 ring-indigo-100 dark:bg-gray-800 dark:text-indigo-200 dark:ring-gray-600">
-                                                            ${r.ruang}
+                                                        ${isHighlighted ? `
+                                                            <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 bg-white dark:bg-slate-800 px-2 py-0.5 rounded-full border border-indigo-200 dark:border-indigo-800">
+                                                                Ruanganmu
+                                                            </span>
+                                                        ` : ''}
+                                                    </div>
+
+                                                    <div class="mt-2 pt-2 border-t border-slate-200/60 dark:border-slate-700/60 flex items-start gap-1.5 text-xs text-slate-600 dark:text-slate-300">
+                                                        <span class="text-slate-400 flex-shrink-0 mt-0.5">
+                                                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                                                            </svg>
+                                                        </span>
+                                                        <span class="leading-tight">
+                                                            <span class="font-medium text-slate-400 dark:text-slate-500">Pengawas:</span>
+                                                            <span class="font-semibold text-slate-800 dark:text-slate-200">${r.pengawas}</span>
                                                         </span>
                                                     </div>
-                                                    <p class="mt-2 text-xs leading-relaxed text-gray-600 dark:text-gray-300 border-t border-gray-200 dark:border-gray-600/70 pt-1.5">
-                                                        <span class="font-medium text-gray-400 dark:text-gray-400">Pengawas:</span> ${r.pengawas}
-                                                    </p>
                                                 </div>
                                             `;
                                         }).join('')}
@@ -828,41 +988,50 @@
     }
 
     // ================================================================
-    // TAB SWITCHING (UTS / UAS) — Sesuai Pola Asli
+    // TAB SWITCHING (UTS / UAS)
     // ================================================================
-    const tabUAS  = document.getElementById('tab-uas');
     const tabUTS  = document.getElementById('tab-uts');
-    const paneUAS = document.getElementById('pane-uas');
+    const tabUAS  = document.getElementById('tab-uas');
     const paneUTS = document.getElementById('pane-uts');
+    const paneUAS = document.getElementById('pane-uas');
 
-    function activateTab(active, inactive, showPane, hidePane, period) {
+    function switchPeriod(period) {
         activePeriod = period;
         selectedDayFilter = 'all';
 
-        active.classList.add('border-indigo-600', 'text-indigo-600', 'dark:text-indigo-400', 'font-semibold');
-        active.classList.remove('border-transparent', 'text-gray-500', 'dark:text-gray-400', 'font-medium', 'hover:text-gray-700', 'dark:hover:text-gray-200');
-        inactive.classList.remove('border-indigo-600', 'text-indigo-600', 'dark:text-indigo-400', 'font-semibold');
-        inactive.classList.add('border-transparent', 'text-gray-500', 'dark:text-gray-400', 'font-medium', 'hover:text-gray-700', 'dark:hover:text-gray-200');
-        showPane.classList.remove('hidden');
-        hidePane.classList.add('hidden');
+        if (period === 'UTS') {
+            tabUTS.className = 'px-6 py-2 rounded-xl text-sm font-bold transition-all shadow-xs bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300';
+            tabUAS.className = 'px-6 py-2 rounded-xl text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+            paneUTS.classList.remove('hidden');
+            paneUAS.classList.add('hidden');
+        } else {
+            tabUAS.className = 'px-6 py-2 rounded-xl text-sm font-bold transition-all shadow-xs bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300';
+            tabUTS.className = 'px-6 py-2 rounded-xl text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+            paneUAS.classList.remove('hidden');
+            paneUTS.classList.add('hidden');
+        }
 
         renderDayPills();
         renderAllSchedules();
         updateFilterBanner();
     }
 
-    tabUAS.addEventListener('click', () => activateTab(tabUAS, tabUTS, paneUAS, paneUTS, 'UAS'));
-    tabUTS.addEventListener('click', () => activateTab(tabUTS, tabUAS, paneUTS, paneUAS, 'UTS'));
+    tabUTS.addEventListener('click', () => switchPeriod('UTS'));
+    tabUAS.addEventListener('click', () => switchPeriod('UAS'));
 
     // ================================================================
-    // SEARCH & FILTER EVENTS
+    // SEARCH & ROOM FILTER EVENT LISTENERS
     // ================================================================
     const examSearchInput = document.getElementById('exam-search-input');
     const examSearchClear = document.getElementById('exam-search-clear');
 
     examSearchInput.addEventListener('input', e => {
         examSearchQuery = e.target.value;
-        examSearchClear.classList.toggle('hidden', examSearchQuery.trim() === '');
+        if (examSearchQuery.trim() !== '') {
+            examSearchClear.classList.remove('hidden');
+        } else {
+            examSearchClear.classList.add('hidden');
+        }
         renderAllSchedules();
         updateFilterBanner();
     });
@@ -875,16 +1044,16 @@
         updateFilterBanner();
     });
 
-    document.querySelectorAll('.room-btn').forEach(btn => {
+    document.querySelectorAll('.room-filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-            selectedRoomFilter = btn.dataset.room;
+            selectedRoomFilter = btn.dataset.roomFilter;
             localStorage.setItem('trpl3a_room_filter', selectedRoomFilter);
 
-            document.querySelectorAll('.room-btn').forEach(b => {
+            document.querySelectorAll('.room-filter-btn').forEach(b => {
                 const isMatch = b === btn;
                 b.className = isMatch
-                    ? 'room-btn flex-1 py-1.5 px-2 text-xs font-semibold rounded-md transition-colors bg-white dark:bg-gray-800 text-indigo-600 dark:text-indigo-400 shadow-sm'
-                    : 'room-btn flex-1 py-1.5 px-2 text-xs font-medium rounded-md transition-colors text-gray-600 dark:text-gray-300 hover:text-gray-900';
+                    ? 'room-filter-btn flex-1 py-1.5 px-2 text-xs font-bold rounded-lg transition-all bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-xs'
+                    : 'room-filter-btn flex-1 py-1.5 px-2 text-xs font-medium rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 transition-all';
             });
 
             renderAllSchedules();
@@ -892,17 +1061,17 @@
         });
     });
 
-    // Inisialisasi status tombol ruang
-    document.querySelectorAll('.room-btn').forEach(b => {
-        if (b.dataset.room === selectedRoomFilter) {
-            b.className = 'room-btn flex-1 py-1.5 px-2 text-xs font-semibold rounded-md transition-colors bg-white dark:bg-gray-800 text-indigo-600 dark:text-indigo-400 shadow-sm';
+    // Initialize room filter button active state
+    document.querySelectorAll('.room-filter-btn').forEach(b => {
+        if (b.dataset.roomFilter === selectedRoomFilter) {
+            b.className = 'room-filter-btn flex-1 py-1.5 px-2 text-xs font-bold rounded-lg transition-all bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-xs';
         } else {
-            b.className = 'room-btn flex-1 py-1.5 px-2 text-xs font-medium rounded-md transition-colors text-gray-600 dark:text-gray-300 hover:text-gray-900';
+            b.className = 'room-filter-btn flex-1 py-1.5 px-2 text-xs font-medium rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 transition-all';
         }
     });
 
     // ================================================================
-    // SECTION 2: PEMBAGIAN RUANGAN — Sesuai Pola Asli
+    // SECTION 2: PEMBAGIAN RUANGAN LOGIC
     // ================================================================
     const ruanganContainer = document.getElementById('ruangan-container');
     const studentSearchInput = document.getElementById('search-input');
@@ -915,16 +1084,6 @@
             .map(w => w[0])
             .join('')
             .toUpperCase();
-    }
-
-    function escapeHTML(value) {
-        return String(value).replace(/[&<>"']/g, char => ({
-            '&': '&amp;',
-            '<': '&lt;',
-            '>': '&gt;',
-            '"': '&quot;',
-            "'": '&#039;'
-        }[char]));
     }
 
     function renderRuangan(query = '') {
@@ -940,115 +1099,116 @@
 
         const totalFound = filteredGroups.reduce((sum, g) => sum + g.matched.length, 0);
 
+        // If no match found
         if (q && totalFound === 0) {
             ruanganContainer.innerHTML = `
-                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden border border-gray-200 dark:border-gray-700">
-                    <div class="p-6 md:p-8 text-center">
-                        <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-300">
-                            <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-6-6m2-5a7 7 0 1 1-14 0 7 7 0 0 1 14 0z"/>
-                            </svg>
-                        </div>
-                        <span class="inline-flex items-center rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700 ring-1 ring-amber-200 dark:bg-amber-400/10 dark:text-amber-200 dark:ring-amber-300/20">
-                            Tidak ditemukan
-                        </span>
-                        <h2 class="mt-4 text-xl md:text-2xl font-bold text-gray-800 dark:text-gray-100">Tidak ada hasil untuk "${escapeHTML(query)}".</h2>
-                        <p class="mx-auto mt-2 max-w-md text-sm leading-6 text-gray-500 dark:text-gray-400">
-                            Pastikan nama atau NIM yang dicari sudah benar.
-                        </p>
-                    </div>
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-8 text-center border border-slate-200 dark:border-slate-800 shadow-xs max-w-lg mx-auto">
+                    <p class="text-3xl mb-2">👤❓</p>
+                    <h3 class="font-bold text-slate-800 dark:text-slate-200">Tidak ada mahasiswa dengan nama / NIM "${query}"</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Pastikan ejaan nama atau nomor NIM sudah benar sesuai data kelas TRPL-3A.</p>
                 </div>
             `;
             return;
         }
 
         let html = `
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4 shadow-sm">
-                    <p class="text-xs font-semibold uppercase text-gray-400 dark:text-gray-500">${q ? 'Hasil Pencarian' : 'Total Peserta'}</p>
-                    <p class="mt-1 text-2xl font-black text-indigo-600 dark:text-indigo-300">${q ? totalFound : totalStudents}</p>
+            <!-- Stats Row -->
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-4 max-w-xl mx-auto mb-6">
+                <div class="bg-white dark:bg-slate-900 p-3 sm:p-4 rounded-2xl border border-slate-200 dark:border-slate-800 text-center shadow-xs">
+                    <p class="text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase">Peserta</p>
+                    <p class="text-xl sm:text-2xl font-black text-indigo-600 dark:text-indigo-400 mt-0.5">${q ? totalFound : totalStudents}</p>
                 </div>
-                <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4 shadow-sm">
-                    <p class="text-xs font-semibold uppercase text-gray-400 dark:text-gray-500">Ruangan Aktif</p>
-                    <p class="mt-1 text-2xl font-black text-indigo-600 dark:text-indigo-300">${filteredGroups.length}</p>
+                <div class="bg-white dark:bg-slate-900 p-3 sm:p-4 rounded-2xl border border-slate-200 dark:border-slate-800 text-center shadow-xs">
+                    <p class="text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase">Ruangan</p>
+                    <p class="text-xl sm:text-2xl font-black text-indigo-600 dark:text-indigo-400 mt-0.5">${pembagianRuangan.length}</p>
                 </div>
-                <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4 shadow-sm">
-                    <p class="text-xs font-semibold uppercase text-gray-400 dark:text-gray-500">Kelas</p>
-                    <p class="mt-1 text-2xl font-black text-indigo-600 dark:text-indigo-300">TRPL-3A</p>
+                <div class="bg-white dark:bg-slate-900 p-3 sm:p-4 rounded-2xl border border-slate-200 dark:border-slate-800 text-center shadow-xs">
+                    <p class="text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase">Kelas</p>
+                    <p class="text-xl sm:text-2xl font-black text-indigo-600 dark:text-indigo-400 mt-0.5">TRPL-3A</p>
                 </div>
             </div>
         `;
 
         filteredGroups.forEach(group => {
+            const isRoom1 = group.label.includes('1');
+            const headerAccent = isRoom1 ? 'text-indigo-600 dark:text-indigo-400' : 'text-violet-600 dark:text-violet-400';
+            const badgeBg = isRoom1 ? 'bg-indigo-600' : 'bg-violet-600';
+
             html += `
-                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm overflow-hidden border border-gray-200 dark:border-gray-700">
-                    <div class="bg-indigo-50/80 dark:bg-gray-700/70 p-4 border-b border-gray-200 dark:border-gray-600 flex items-center justify-between gap-3">
+                <div class="bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden mb-6">
+                    <!-- Room Header -->
+                    <div class="bg-slate-50 dark:bg-slate-800/60 px-4 py-3.5 sm:px-5 sm:py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
                         <div class="flex items-center gap-3">
-                            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-indigo-600 shadow-sm dark:bg-gray-800 dark:text-indigo-300 flex-shrink-0">
-                                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h.01M9 13h.01M9 17h.01M13 17h.01M17 17h.01"/>
-                                </svg>
-                            </div>
+                            <span class="w-8 h-8 rounded-xl ${badgeBg} text-white font-black text-sm flex items-center justify-center shadow-xs">
+                                ${isRoom1 ? '1' : '2'}
+                            </span>
                             <div>
-                                <h2 class="text-xl font-bold text-indigo-700 dark:text-indigo-300">${group.label}</h2>
-                                <p class="text-sm text-gray-500 dark:text-gray-400">
-                                    ${q ? `${group.matched.length} dari ${group.siswa.length}` : group.siswa.length} mahasiswa TRPL-3A
+                                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                                    <span>${group.label}</span>
+                                    <span class="text-xs font-mono font-normal text-slate-500 dark:text-slate-400">(${group.ruang})</span>
+                                </h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">
+                                    ${group.matched.length} mahasiswa ${q ? 'ditemukan' : 'terdaftar'}
                                 </p>
                             </div>
                         </div>
+
+                        <!-- Auto-select this room button -->
                         <button onclick="setRoomFilterAndScroll('${group.label}')"
-                            class="rounded-full bg-white px-3 py-1 text-sm font-bold text-indigo-700 ring-1 ring-indigo-100 dark:bg-gray-800 dark:text-indigo-200 dark:ring-gray-600 hover:bg-indigo-50 transition-colors">
-                            ${group.ruang} ↑
+                            class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 transition-colors">
+                            Sorot Jadwal Ini ↑
                         </button>
                     </div>
 
                     <!-- Mobile Student List -->
-                    <div class="md:hidden divide-y divide-gray-100 dark:divide-gray-700">
-                        ${group.matched.map(s => {
-                            const hl = q ? 'bg-indigo-50/40 dark:bg-indigo-900/10' : '';
-                            return `
-                                <div class="p-3.5 flex items-center gap-3 ${hl}">
-                                    <div class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-indigo-50 text-xs font-bold text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-200">
-                                        ${getInitials(s.nama)}
-                                    </div>
-                                    <div class="min-w-0 flex-1">
-                                        <p class="font-semibold text-sm text-gray-800 dark:text-gray-100 truncate">${s.nama}</p>
-                                        <p class="text-xs text-gray-400 dark:text-gray-500 font-mono">${s.nim}</p>
-                                    </div>
-                                    <span class="flex-shrink-0 rounded-full bg-gray-100 px-2 py-0.5 text-xs font-bold text-gray-500 dark:bg-gray-700 dark:text-gray-400">#${s.no}</span>
+                    <div class="md:hidden divide-y divide-slate-100 dark:divide-slate-800">
+                        ${group.matched.map(s => `
+                            <div class="p-3.5 flex items-center gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+                                <div class="w-9 h-9 rounded-full ${isRoom1 ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300' : 'bg-violet-50 text-violet-700 dark:bg-violet-950 dark:text-violet-300'} font-bold text-xs flex items-center justify-center flex-shrink-0 border border-slate-200/50 dark:border-slate-700">
+                                    ${getInitials(s.nama)}
                                 </div>
-                            `;
-                        }).join('')}
+                                <div class="min-w-0 flex-1">
+                                    <p class="font-bold text-sm text-slate-900 dark:text-white truncate">${s.nama}</p>
+                                    <p class="text-xs font-mono text-slate-500 dark:text-slate-400">${s.nim}</p>
+                                </div>
+                                <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
+                                    #${s.no}
+                                </span>
+                            </div>
+                        `).join('')}
                     </div>
 
                     <!-- Desktop Student Table -->
                     <div class="hidden md:block overflow-x-auto">
-                        <table class="w-full text-sm">
-                            <thead>
-                                <tr class="bg-gray-50 dark:bg-gray-700/40 text-left text-xs uppercase">
-                                    <th class="px-4 py-3 font-semibold text-gray-500 dark:text-gray-400 w-16">No.</th>
-                                    <th class="px-4 py-3 font-semibold text-gray-500 dark:text-gray-400">Mahasiswa</th>
-                                    <th class="px-4 py-3 font-semibold text-gray-500 dark:text-gray-400">NIM</th>
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-slate-50/80 dark:bg-slate-800/40 text-[11px] uppercase font-bold text-slate-400 dark:text-slate-500 tracking-wider">
+                                <tr>
+                                    <th class="px-5 py-3 w-16">No</th>
+                                    <th class="px-5 py-3">Nama Mahasiswa</th>
+                                    <th class="px-5 py-3 w-48">NIM</th>
+                                    <th class="px-5 py-3 w-32 text-right">Ruangan</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
-                                ${group.matched.map(s => {
-                                    const hl = q ? 'bg-indigo-50/50 dark:bg-indigo-500/5' : '';
-                                    return `
-                                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/30 transition ${hl}">
-                                            <td class="px-4 py-3 text-gray-400 font-mono text-xs">${s.no}</td>
-                                            <td class="px-4 py-3">
-                                                <div class="flex items-center gap-3">
-                                                    <div class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-indigo-50 text-xs font-bold text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-200">
-                                                        ${getInitials(s.nama)}
-                                                    </div>
-                                                    <span class="font-semibold text-gray-800 dark:text-gray-100">${s.nama}</span>
+                            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                                ${group.matched.map(s => `
+                                    <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors">
+                                        <td class="px-5 py-3 font-mono text-xs text-slate-400">${s.no}</td>
+                                        <td class="px-5 py-3">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-7 h-7 rounded-full ${isRoom1 ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300' : 'bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300'} font-bold text-[10px] flex items-center justify-center">
+                                                    ${getInitials(s.nama)}
                                                 </div>
-                                            </td>
-                                            <td class="px-4 py-3 text-gray-500 dark:text-gray-400 font-mono text-xs">${s.nim}</td>
-                                        </tr>
-                                    `;
-                                }).join('')}
+                                                <span class="font-bold text-slate-900 dark:text-slate-100">${s.nama}</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-5 py-3 font-mono text-xs text-slate-600 dark:text-slate-400">${s.nim}</td>
+                                        <td class="px-5 py-3 text-right">
+                                            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${isRoom1 ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300' : 'bg-violet-50 text-violet-700 dark:bg-violet-950 dark:text-violet-300'}">
+                                                ${group.label}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                `).join('')}
                             </tbody>
                         </table>
                     </div>
@@ -1061,22 +1221,23 @@
 
     studentSearchInput.addEventListener('input', e => renderRuangan(e.target.value));
 
+    // Helper: Select room from student card and jump to schedule
     window.setRoomFilterAndScroll = function(roomLabel) {
         selectedRoomFilter = roomLabel;
         localStorage.setItem('trpl3a_room_filter', selectedRoomFilter);
 
-        document.querySelectorAll('.room-btn').forEach(b => {
-            const isMatch = b.dataset.room === roomLabel;
+        document.querySelectorAll('.room-filter-btn').forEach(b => {
+            const isMatch = b.dataset.roomFilter === roomLabel;
             b.className = isMatch
-                ? 'room-btn flex-1 py-1.5 px-2 text-xs font-semibold rounded-md transition-colors bg-white dark:bg-gray-800 text-indigo-600 dark:text-indigo-400 shadow-sm'
-                : 'room-btn flex-1 py-1.5 px-2 text-xs font-medium rounded-md transition-colors text-gray-600 dark:text-gray-300 hover:text-gray-900';
+                ? 'room-filter-btn flex-1 py-1.5 px-2 text-xs font-bold rounded-lg transition-all bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-xs'
+                : 'room-filter-btn flex-1 py-1.5 px-2 text-xs font-medium rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 transition-all';
         });
 
         renderAllSchedules();
         updateFilterBanner();
 
         document.getElementById('jadwal-ujian').scrollIntoView({ behavior: 'smooth' });
-        showToast(`Jadwal difokuskan untuk ${roomLabel}`);
+        showToast(`Jadwal difilter untuk ${roomLabel}`);
     };
 
     // ================================================================
